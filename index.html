@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthBridge Connect - Privacy-First Symptom Assessment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/minimal.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f0932b;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary);
+            min-height: 100vh;
+            margin: 0;
+            color: var(--dark);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .navbar-brand i {
+            color: white;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .hero-section {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .form-control {
+            border-radius: 10px !important;
+            border: 1px solid rgba(255,255,255,0.3) !important;
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .form-control:focus {
+            background: rgba(255,255,255,0.2);
+            border-color: white;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            width: 100%;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            border: 1px rgba(255,255,255,0.3);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            color: white;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        
+        .footer {
+            background: rgba(0,0,0,0.2);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .alert {
+            background: rgba(255,255,255,0.1);
+            border: 1px rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        
+        .step.active {
+            background: white;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-stethoscope"></i> HealthBridge
+            </a>
+            <button class="navbar-toggler" onclick="toggleMenu()" aria-label="Toggle navigation">
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="card">
+            <div class="logo-icon">
+                <i class="fa-solid fa-shield-cross"></i>
+            </div>
+            <h1 class="mb-3">HealthBridge Connect</h1>
+            <p class="text-white-50 mb-4">Privacy-first symptom assessment and remote consultation</p>
+            
+            <div class="step-indicator">
+                <div class="step active">1</div>
+                <span>→</span>
+                <div class="step">2</div>
+            </div>
+            
+            <h3 class="mb-3">Choose how you want to proceed:</h3>
+            
+            <div class="d-grid gap-2">
+                <button onclick="showSection('login')" class="btn btn-primary">
+                    <i class="fa-solid fa-door-open"></i> Sign In
+                </button>
+                <button onclick="showSection('register')" class="btn btn-secondary">
+                    <i class="fa-solid fa-person-plus"></i> Create Account
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Login Section -->
+    <section id="login-section" class="section" style="display: none;">
+        <div class="card p-4">
+            <h2><i class="fa-solid fa-door-open me-2"></i>Sign In</h2>
+            <p class="text-muted small mb-4">Welcome back!</p>
+            
+            <form id="loginForm">
+                <div class="mb-3">
+                    <input type="text" id="loginUsername" class="form-control" placeholder="Username" required>
+                </div>
+                <div class="mb-3">
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fa-solid fa-arrow-right-arrow-left me-2"></i>Sign In
+                </button>
+            </form>
+            
+            <div class="text-center mt-3 small text-white-50">
+                <a href="#" onclick="showSection('hero')">Forgot password?</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Register Section -->
+    <section id="register-section" class="section" style="display: none;">
+        <div class="card p-4">
+            <h2><i class="fa-solid fa-person-plus me-2"></i>Create Account</h2>
+            <p class="text-muted small mb-4">Join our community of 10,000+ users</p>
+            
+            <form id="registerForm">
+                <div class="mb-3">
+                    <input type="text" id="regUsername" class="form-control" placeholder="Username" required>
+                </div>
+                <div class="mb-3">
+                    <input type="email" id="regEmail" class="form-control" placeholder="Email" required>
+                </div>
+                <div class="mb-3">
+                    <input type="password" id="regPassword" class="form-control" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fa-solid fa-user-plus me-2"></i>Create Account
+                </button>
+            </form>
+            
+            <div class="text-center mt-3 small text-white-50">
+                <a href="#" onclick="showSection('login')">Already have an account? Sign In</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Questionnaire Section -->
+    <section id="questionnaire-section" class="section" style="display: none;">
+        <div class="card p-4">
+            <h2><i class="fa-solid fa-user-pulse me-2"></i>Describe Your Symptoms</h2>
+            <p class="text-muted small mb-4">Please provide information about your symptoms.</p>
+            
+            <div class="step-indicator">
+                <div class="step active">1</div>
+                <span>→</span>
+                <div class="step">2</div>
+                <span>→</span>
+                <div class="step">3</div>
+            </div>
+            
+            <form id="questionnaireForm">
+                <div class="mb-3">
+                    <label>Symptom Type</label>
+                    <select class="form-control" id="symptomType" required>
+                        <option value="">Select symptom type</option>
+                        <option>Abdominal/Pelvic pain</option>
+                        <option>Vaginal discharge/irritation</option>
+                        <option>Menstrual irregularities</option>
+                        <option>General symptoms</option>
+                        <option>Urinary symptoms</option>
+                        <option>Pain</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label>Duration</label>
+                    <input type="text" class="form-control" id="duration" placeholder="e.g., 2 days, since last month" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label>Severity</label>
+                    <div class="d-flex justify-content-center">
+                        <input type="radio" name="severity" value="1" id="sev1" class="me-3"><label for="sev1" class="severity-star">1</label>
+                        <input type="radio" name="severity" value="2" id="sev2" class="me-3"><label for="sev2" class="severity-star">2</label>
+                        <input type="radio" name="severity" value="3" id="sev3"><label for="sev3" class="severity-star">3</label>
+                        <input type="radio" name="severity" value="4" id="sev4"><label for="sev4">4</label>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label>Location</label>
+                    <input type="text" class="form-control" id="location" placeholder="e.g., lower abdomen">
+                </div>
+                
+                <div class="mb-3">
+                    <label>Additional Information</label>
+                    <textarea class="form-control" id="additionalInfo" rows="3" placeholder="Any additional information..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fa-solid fa-heart-pulse me-2"></i>Get Assessment
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Results Section -->
+    <section id="results-section" class="section" style="display: none;">
+        <div class="card p-4">
+            <h2><i class="fa-solid fa-heart-pulse me-2"></i>Assessment Results</h2>
+            <div id="results-content">
+                <!-- Results will be inserted here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="small">
+                <i class="fa-solid fa-shield-cross me-2"></i>HealthBridge Connect
+                <br>
+                <span>Privacy-first symptom assessment | Not a diagnosis</span>
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        // LocalStorage-based auth system
+        const AUTH_KEY = 'healthbridge_user';
+        
+        // Check if user is logged in
+        function isLoggedIn() {
+            return localStorage.getItem(AUTH_KEY) !== null;
+        }
+        
+        // Show/hide sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            if (sectionId === 'hero') {
+                document.getElementById('hero-section').style.display = 'block';
+                hideNavLinks();
+            } else if (sectionId === 'login') {
+                document.getElementById('login-section').style.display = 'block';
+                showNavLinks();
+                document.getElementById('loginForm').reset();
+            } else if (sectionId === 'register') {
+                document.getElementById('register-section').style.display = 'block';
+                showNavLinks();
+                document.getElementById('registerForm').reset();
+            } else if (sectionId === 'questionnaire') {
+                document.getElementById('questionnaire-section').style.display = 'block';
+                showNavLinks();
+                if (!isLoggedIn()) {
+                    alert('Please log in first');
+                    showSection('login');
+                    return;
+                }
+            } else if (sectionId === 'results') {
+                document.getElementById('results-section').style.display = 'block';
+                showNavLinks();
+            }
+        }
+        
+        function toggleMenu() {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle('navbar-expanded');
+        }
+        
+        function showNavLinks() {
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                navbar.classList.add('navbar-expanded');
+            }
+        }
+        
+        function hideNavLinks() {
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                navbar.classList.remove('navbar-expanded');
+            }
+        }
+        
+        // Login form handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple auth - store user in localStorage
+            const user = { username, loggedIn: true };
+            localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+            
+            showSection('questionnaire');
+        });
+        
+        // Register form handling
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            // Store user in localStorage
+            const user = { username, email, loggedIn: true };
+            localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+            
+            showSection('questionnaire');
+        });
+        
+        // Questionnaire form handling
+        document.getElementById('questionnaireForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const symptomType = document.getElementById('symptomType').value;
+            const duration = document.getElementById('duration').value;
+            const severity = document.querySelector('input[name="severity"]:checked')?.value || '1';
+            const location = document.getElementById('location').value;
+            const additionalInfo = document.getElementById('additionalInfo').value;
+            
+            // Simple assessment logic
+            let urgency = 'Self-care';
+            let condition = 'No specific condition identified';
+            
+            // Basic symptom matching
+            const symptoms = (symptomType + ' ' + location + ' ' + additionalInfo).toLowerCase();
+            
+            if (symptoms.includes('bleeding') || symptoms.includes('heavy')) {
+                urgency = 'Emergency';
+                condition = 'Urgent medical attention required';
+            } else if (symptoms.includes('infection') || symptoms.includes(' fever') || symptoms.includes(' discharge')) {
+                urgency = 'See a provider soon';
+                condition = 'Possible infection - consult healthcare provider';
+            } else if (symptoms.includes('pain') || symptoms.includes('cramp')) {
+                urgency = 'See a provider soon';
+                condition = 'Muscle tension or minor issue - monitor symptoms';
+            } else {
+                urgency = 'Self-care';
+                condition = 'Monitor symptoms and maintain health practices';
+            }
+            
+            // Show results
+            const resultsContent = document.getElementById('results-content');
+            resultsContent.innerHTML = `
+                <div class="alert alert-info">
+                    <h5><i class="fa-solid fa-heart-pulse me-2"></i>${urgency === 'Emergency' ? 'URGENT' : urgency === 'See a provider soon' ? 'See Provider Soon' : 'Self-Care'}</h5>
+                    <p><strong>Possible Condition:</strong> ${condition}</p>
+                    <p><strong>Next Step:</strong> ${urgency === 'Emergency' ? 'Seek emergency care immediately' : urgency === 'See a provider soon' ? 'Schedule a consultation within 24-48 hours' : 'Self-care measures and monitor symptoms'}</p>
+                </div>
+            `;
+            
+            showSection('results');
+        });
+        
+        // Initialize - check auth state on load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (isLoggedIn()) {
+                showSection('questionnaire');
+            } else {
+                showSection('hero');
+            }
+        });
+    </script>
+</body>
+</html>
