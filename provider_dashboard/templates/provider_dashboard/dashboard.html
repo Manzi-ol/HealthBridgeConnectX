@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Dashboard - HealthBridge Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .urgency-emergency { background: #ff4d4d; color: white; padding: 8px 16px; border-radius: 20px; display: inline-block; margin: 2px; font-size: 11px; font-weight: bold; }
+        .urgency-soon { background: #ffb400; color: #212529; padding: 8px 16px; border-radius: 20px; display: inline-block; margin: 2px; font-size: 11px; }
+        .urgency-selfcare { background: #28a745; color: white; padding: 8px 16px; border-radius: 20px; display: inline-block; margin: 2px; font-size: 11px; }
+        .consult-card { border-left: 4px solid #667eea; transition: all 0.3s; }
+        .consult-card:hover { border-left-color: #764ba2; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .status-waiting { background: #6c757d; color: white; padding: 4px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4">Provider Dashboard</h2>
+                        
+                        <!-- Urgency Summary -->
+                        <div class="text-center mb-4">
+                            <h4>Waiting Patients: {{ waiting|length }}</h4>
+                            <div class="row justify-content-center mb-3">
+                                <div class="col-6 text-center">
+                                    <div class="urgency-emergency">Emergency</div>
+                                    <small>{{ urgency_counts.Emergency }}</small>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <div class="urgency-soon">See soon</div>
+                                    <small>{{ urgency_counts.Soon }}</small>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-6 text-center">
+                                    <div class="urgency-selfcare">Self-care</div>
+                                    <small>{{ urgency_counts.Self }}</small>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <!-- Total -->
+                                    <small>Total</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Waiting Patients Queue -->
+                        {% if waiting %}
+                            <h5 class="text-uppercase small mb-3">Waiting Queue</h5>
+                            <div class="table-responsive">
+                                <table class="table table-border mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Patient</th>
+                                            <th>Symptoms</th>
+                                            <th>Urgency</th>
+                                            <th>Waiting Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for consult in waiting %}
+                                        <tr class="consult-card">
+                                            <td>{{ forloop.counter }}</td>
+                                            <td>{{ consult.user.username }}</td>
+                                            <td>
+                                                <small>{{ consult.symptom_report.symptom_type|capfirst }}</small>
+                                                <br>
+                                                <div class="text-muted xsmall">Dur: {{ consult.symptom_report.duration }}</div>
+                                            </td>
+                                            <td>
+                                                {% if consult.symptom_report.severity >= 3 %}
+                                                    <span class="urgency-emergency">Emergency</span>
+                                                {% elif consult.symptom_report.severity >= 2 %}
+                                                    <span class="urgency-soon">See soon</span>
+                                                {% else %}
+                                                    <span class="urgency-selfcare">Self-care</span>
+                                                {% endif %}
+                                            </td>
+                                            <td><small>{{ consult.created_at|timesince }}</small></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary accept-btn" 
+                                                        data-id="{{ consult.id }}">
+                                                    Accept
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="6" class="text-center">No waiting patients.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <h5>No Waiting Patients</h5>
+                                <p class="text-muted">All caught up! Check back later.</p>
+                            </div>
+                        {% endif %}
+                        
+                        <!-- Connected Consultations -->
+                        {% if connected %}
+                            <h5 class="text-uppercase small mt-4">Active Consultations</h5>
+                            <div class="table-responsive">
+                                <table class="table table-border mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Patient</th>
+                                            <th>Started</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for consult in connected %}
+                                        <tr>
+                                            <td>{{ consult.user.username }}</td>
+                                            <td>{{ consult.created_at|date:"H:i" }}</td>
+                                            <td><span class="status-{0 if consult.status == 'waiting' else 'connected' if consult.status == 'connected' else 'waiting'}">
+                                                {{ consult.status.capitalize }}
+                                                </span></td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="3" class="text-center">No active consultations.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Handle accept button clicks
+        document.querySelectorAll('.accept-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const consultationId = this.getAttribute('data-id');
+                
+                fetch('/provider/accept/' + consultationId + '/', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': getCSRFToken(),
+                        'Content-Type': 'application/json'
+                    }
+                }).then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Consultation accepted!');
+                        window.location.reload();
+                    } else {
+                        alert('Error: ' + (data.error || 'Unknown error'));
+                    }
+                });
+            });
+        });
+        
+        function getCSRFToken() {
+            const tokens = document.querySelectorAll('[name=csrfmiddlewaretoken]');
+            return tokens.length > 0 ? tokens[0].value : '';
+        }
+    </script>
+</body>
+</html>

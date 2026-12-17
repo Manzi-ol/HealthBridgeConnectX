@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run Assessment - HealthBridge Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #f0f2f5 0%, #e4e6e8 100%); min-height: 100vh; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4">Run Assessment</h2>
+                        
+                        <p class="text-center text-muted mb-4">
+                            Re-run the assessment with your current symptom information.
+                        </p>
+                        
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            
+                            {{ report.symptom_type|capfirst }}<br>
+                            Severity: {{ report.severity }}/4<br>
+                            Duration: {{ report.duration }}<br>
+                            
+                            <input type="hidden" name="symptom_type" value="{{ report.symptom_type }}">
+                            <input type="hidden" name="duration" value="{{ report.duration }}">
+                            <input type="hidden" name="severity" value="{{ report.severity }}">
+                            <input type="hidden" name="location" value="{{ report.location }}">
+                            <input type="hidden" name="additional_info" value="{{ report.additional_info }}">
+                            
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-heart-pulse me-2"></i>Run Assessment
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
