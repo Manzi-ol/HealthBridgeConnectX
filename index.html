@@ -49,11 +49,7 @@
             color: rgba(255,255,255,0.8) !important;
             font-weight: 500;
         }
-        
-        .nav-link:hover {
-            color: white !important;
-        }
-        
+       
         .hero-section {
             min-height: 60vh;
             display: flex;
@@ -61,6 +57,10 @@
             justify-content: center;
             text-align: center;
             padding: 2rem;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
         }
         
         .card {
@@ -109,17 +109,16 @@
             width: 100%;
         }
         
+        .alert {
+            background: rgba(255,255,255,0.1);
+            border: 1px rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
         .footer {
             background: rgba(0,0,0,0.2);
             padding: 2rem;
             text-align: center;
             margin-top: 3rem;
-        }
-        
-        .alert {
-            background: rgba(255,255,255,0.1);
-            border: 1px rgba(255,255,255,0.2);
-            border-radius: 10px;
         }
         
         .logo-icon {
@@ -141,6 +140,13 @@
             margin: 1.5rem 0;
         }
         
+
+        
+        .step.active {
+            background: white;
+            color: var(--primary);
+        }
+
         .step {
             width: 30px;
             height: 30px;
@@ -151,11 +157,6 @@
             justify-content: center;
             font-size: 0.8rem;
             transition: all 0.3s;
-        }
-        
-        .step.active {
-            background: white;
-            color: var(--primary);
         }
     </style>
 </head>
