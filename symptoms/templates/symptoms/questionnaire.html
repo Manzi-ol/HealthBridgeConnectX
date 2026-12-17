@@ -19,67 +19,65 @@
     <div class="container py-5">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-6">
-                <div class="card">
-                    <div class="card-body p-5">
-                        <h2 class="text-center mb-4">Symptom Questionnaire</h2>
+                <div class="card p-5">
+                    <h2 class="text-center mb-4">Symptom Questionnaire</h2>
+                    
+                    <p class="text-center text-muted mb-4">Please answer the following questions about your symptoms.</p>
+                    
+                    <!-- Step Progress -->
+                    <div class="step-progress mb-4">
+                        <div class="step-circle active">1</div>
+                        <span>→</span>
+                        <div class="step-circle active">2</div>
+                    </div>
+                    
+                    <form method="post" novalidate>
+                        {% csrf_token %}
                         
-                        <p class="text-center text-muted mb-4">Please answer the following questions about your symptoms.</p>
-                        
-                        <!-- Step Progress -->
-                        <div class="step-progress mb-4">
-                            <div class="step-circle active">1</div>
-                            <span>→</span>
-                            <div class="step-circle active">2</div>
+                        <!-- Symptom Type -->
+                        <div class="mb-3">
+                            <label class="form-label">Symptom Type</label>
+                            {{ report.symptom_type|capfirst }}
+                            <input type="hidden" name="symptom_type" value="{{ report.symptom_type }}">
                         </div>
                         
-                        <form method="post" novalidate>
-                            {% csrf_token %}
-                            
-                            <!-- Symptom Type -->
-                            <div class="mb-3">
-                                <label class="form-label">Symptom Type</label>
-                                {{ report.symptom_type|capfirst }}
-                                <input type="hidden" name="symptom_type" value="{{ report.symptom_type }}">
+                        <!-- Duration -->
+                        <div class="mb-3">
+                            <label class="form-label">Duration</label>
+                            <input type="text" name="duration" class="form-control" value="{{ report.duration }}" placeholder="e.g., 2 days, since last month" required>
+                        </div>
+                        
+                        <!-- Severity -->
+                        <div class="mb-3">
+                            <label class="form-label">Severity</label>
+                            <div class="d-flex justify-content-center">
+                                <input type="radio" name="severity" value="1" id="sev1" {% if report.severity == 1 %}checked{% %}> 
+                                <label class="me-2 severity-star" for="sev1">1</label>
+                                <input type="radio" name="severity" value="2" id="sev2" {% if report.severity == 2 %}checked{% %}> 
+                                <label class="me-2 severity-star" for="sev2">2</label>
+                                <input type="radio" name="severity" value="3" id="sev3" {% if report.severity == 3 %}checked{% %}> 
+                                <label class="me-2 severity-star" for="sev3">3</label>
+                                <input type="radio" name="severity" value="4" id="sev4" {% if report.severity == 4 %}checked{% %}> 
+                                <label for="sev4">4</label>
                             </div>
-                            
-                            <!-- Duration -->
-                            <div class="mb-3">
-                                <label class="form-label">Duration</label>
-                                <input type="text" name="duration" class="form-control" value="{{ report.duration }}" placeholder="e.g., 2 days, since last month" required>
-                            </div>
-                            
-                            <!-- Severity -->
-                            <div class="mb-3">
-                                <label class="form-label">Severity</label>
-                                <div class="d-flex justify-content-center">
-                                    <input type="radio" name="severity" value="1" id="sev1" {% if report.severity == 1 %}checked{% %}> 
-                                    <label class="me-2 severity-star" for="sev1">1</label>
-                                    <input type="radio" name="severity" value="2" id="sev2" {% if report.severity == 2 %}checked{% %}> 
-                                    <label class="me-2 severity-star" for="sev2">2</label>
-                                    <input type="radio" name="severity" value="3" id="sev3" {% if report.severity == 3 %}checked{% %}> 
-                                    <label class="me-2 severity-star" for="sev3">3</label>
-                                    <input type="radio" name="severity" value="4" id="sev4" {% if report.severity == 4 %}checked{% %}> 
-                                    <label for="sev4">4</label>
-                                </div>
-                            </div>
-                            
-                            <!-- Location -->
-                            <div class="mb-3">
-                                <label class="form-label">Location</label>
-                                <input type="text" name="location" class="form-control" value="{{ report.location }}" placeholder="e.g., lower abdomen">
-                            </div>
-                            
-                            <!-- Additional Information -->
-                            <div class="mb-3">
-                                <label class="form-label">Additional Information</label>
-                                <textarea name="additional_info" class="form-control" rows="3" placeholder="Any additional information...">{{ report.additional_info }}</textarea>
-                            </div>
-                            
-                            <div class="d-grid gap-2 mt-4">
-                                <button type="submit" class="btn btn-primary btn-lg">Submit & Get Assessment</button>
-                            </div>
-                        </form>
-                    </div>
+                        </div>
+                        
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+                            <input type="text" name="location" class="form-control" value="{{ report.location }}" placeholder="e.g., lower abdomen">
+                        </div>
+                        
+                        <!-- Additional Information -->
+                        <div class="mb-3">
+                            <label class="form-label">Additional Information</label>
+                            <textarea name="additional_info" class="form-control" rows="3" placeholder="Any additional information...">{{ report.additional_info }}</textarea>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">Submit & Get Assessment</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

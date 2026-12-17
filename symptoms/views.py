@@ -7,7 +7,11 @@ from .forms import SymptomForm
 
 
 def index(request):
-    """Symptom input homepage"""
+    """Symptom input homepage - landing page"""
+    # If user is not authenticated, show landing page with options
+    if not request.user.is_authenticated:
+        return render(request, 'symptoms/landing.html')
+    
     if request.method == 'POST':
         form = SymptomForm(request.POST)
         if form.is_valid():

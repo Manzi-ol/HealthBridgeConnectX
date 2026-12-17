@@ -22,7 +22,7 @@
             {% for field in form %}
                 <div class="mb-3">
                     <label class="form-label mb-1">{{ field.label_tag }}</label>
-                    {{ field class="form-control" }}
+                    {{ field }}
                     <small class="form-text text-danger">{{ field.errors }}</small>
                 </div>
             {% endfor %}
@@ -30,7 +30,7 @@
             <button type="submit" class="btn btn-primary mt-3">Sign In</button>
         </form>
         
-        <p class="text-center mt-3 text-muted">Don't have an account? <a href="{% url 'users:register' %}>Register here</a></p>
+        <p class="text-center mt-3 text-muted">Don't have an account? <a href="{% url 'users:register' %}">Register here</a></p>
     </div>
 </body>
 </html>

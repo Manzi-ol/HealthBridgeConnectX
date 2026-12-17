@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthBridge Connect - Privacy-First Symptom Assessment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+        .card { 
+            border: none; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15); 
+            width: 100%; 
+            max-width: 500px; 
+            padding: 40px 30px;
+        }
+        .brand-color { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            font-weight: 700; 
+        }
+        .btn-primary { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            border: none; 
+            width: 100%; 
+            margin-top: 20px;
+        }
+        .feature-icon { 
+            width: 60px; 
+            height: 60px; 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 15px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0 auto 20px; 
+            font-size: 28px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card text-center">
+        <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 11.08V12a10 10 0 1 1-5.94-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+            </svg>
+        </div>
+        
+        <h1 class="brand-color mb-3">HealthBridge Connect</h1>
+        <p class="text-white-50 mb-4">Your privacy-first path to healthcare</p>
+        
+        <h5 class="mb-3">Choose how you want to proceed:</h5>
+        
+        <div class="row justify-content-center mb-3">
+            <div class="col-7">
+                <p class="text-white-50 small">
+                    <strong>Sign in</strong> to get a personalized assessment, 
+                    save your history, and consult with providers.
+                </p>
+            </div>
+        </div>
+        
+        <div class="d-grid gap-2 mt-4">
+            <a href="{% url 'users:login' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-door-open me-2"></i>Sign In
+            </a>
+            <a href="{% url 'users:register' %}" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-person-plus me-2"></i>Create Account
+            </a>
+        </div>
+        
+        <hr class="my-4 border-secondary">
+        
+        <p class="text-white-50 small">
+            <strong>HealthBridge Connect</strong> helps users privately describe their symptoms, 
+            receive a preliminary assessment of possible conditions and urgency, and connect 
+            with healthcare providers remotely. Built for users who face distance barriers, 
+            stigma, or limited mobility — especially for sexual and reproductive health care.
+        </p>
+        
+        <p class="text-white-50 small mt-3">
+            <a href="#" class="text-white-50 fw-normal" data-bs-toggle="tooltip" 
+               data-bs-title="This is guidance, not a diagnosis">
+                Learn how it works
+            </a>
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(
+                document.querySelectorAll('[data-bs-toggle="tooltip"]')
+            );
+            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+</body>
+</html>
